@@ -1954,10 +1954,13 @@
               let h = (e) => { r.scrollTop = c - (e.clientY - d) / l; }, p = () => { r.classList.remove("k-drag"); window.removeEventListener("pointermove", h); window.removeEventListener("pointerup", p); };
               window.addEventListener("pointermove", h); window.addEventListener("pointerup", p);
             },
-            style: { height: i, background: o ? "#f1f1f1" : "#fff" },
-            children: (0, s.jsx)("img", {
-              src: "./bd/mail.jpg", alt: "Mail KORSOR", draggable: !1,
-              style: { display: "block", width: t, height: (t * 4472) / 1200, maxWidth: "none", margin: "0 auto" },
+            style: { height: i, background: o ? "#d6d6d6" : "#fff" },
+            children: (0, s.jsxs)("div", {
+              style: { position: "relative", width: t, height: (t * 4472) / 1200, margin: "0 auto" },
+              children: [
+                (0, s.jsx)("img", { src: "./bd/mail.jpg", alt: "Mail KORSOR", draggable: !1, style: { display: "block", width: "100%", height: "100%", maxWidth: "none" } }),
+                (0, s.jsx)("img", { src: "./bd/mail-tira.gif", alt: "", draggable: !1, style: { position: "absolute", top: 0, left: 0, width: "100%", height: (84 * t) / 1200, maxWidth: "none" } }),
+              ],
             }),
           });
         },
