@@ -1508,15 +1508,15 @@
                 gap: 1.5,
               },
               children: [
-                "./bd/ig-post-1.jpg",
                 "./bd/ig-post.jpg",
-                "./bd/ig-post-2.jpg",
                 "./bd/ig-met-superficie.jpg",
                 "./bd/ig-met-lineup.jpg",
                 "./bd/ig-real-1.jpg",
                 "./bd/ig-real-2.jpg",
                 "./bd/ig-real-3.jpg",
                 "./bd/ig-real-4.jpg",
+                "./bd/ig-real-5.jpg",
+                "./bd/ig-real-6.jpg",
               ].map((e, t) =>
                 e
                   ? (0, s.jsx)(
@@ -1942,12 +1942,22 @@
           });
         },
         KM = (e) => {
-          let { w: t, vh: i, m: o = 0 } = e, h = (t * 4677) / 1200;
+          let { w: t, vh: i, m: o = 0 } = e, a = (0, n.useRef)(null);
           return (0, s.jsx)("div", {
-            style: { height: i, overflow: "hidden", background: o ? "#f1f1f1" : "#fff" },
+            ref: a, className: "k-scroll", tabIndex: 0, role: "region", "aria-label": "Mail KORSOR, se puede recorrer",
+            onClick: (e) => e.stopPropagation(),
+            onPointerDown: (e) => {
+              if ("mouse" !== e.pointerType) return;
+              e.preventDefault(); a.current.focus({ preventScroll: !0 });
+              let r = e.currentTarget, l = r.getBoundingClientRect().height / r.offsetHeight || 1, d = e.clientY, c = r.scrollTop;
+              r.classList.add("k-drag");
+              let h = (e) => { r.scrollTop = c - (e.clientY - d) / l; }, p = () => { r.classList.remove("k-drag"); window.removeEventListener("pointermove", h); window.removeEventListener("pointerup", p); };
+              window.addEventListener("pointermove", h); window.addEventListener("pointerup", p);
+            },
+            style: { height: i, background: o ? "#f1f1f1" : "#fff" },
             children: (0, s.jsx)("img", {
-              src: "./bd/mail.jpg", alt: "Mail KORSOR", className: "k-mail",
-              style: { display: "block", width: t, height: h, maxWidth: "none", margin: "0 auto", "--k-y": "-".concat(h - i, "px") },
+              src: "./bd/mail.jpg", alt: "Mail KORSOR", draggable: !1,
+              style: { display: "block", width: t, height: (t * 4677) / 1200, maxWidth: "none", margin: "0 auto" },
             }),
           });
         },
@@ -1961,13 +1971,11 @@
           "k-feed": () =>
             (0, s.jsx)("div", {
               style: { display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gridTemplateRows: "repeat(3, 1fr)", gap: 4, width: "100%", height: "100%" },
-              children: ["post-1.jpg", "post.mp4", "post-2.jpg", "ig-met-superficie.jpg", "ig-met-lineup.mp4", "ig-real-1.jpg", "ig-real-2.jpg", "ig-real-3.jpg", "ig-real-4.jpg"].map((e) =>
+              children: ["post.mp4", "ig-met-superficie.jpg", "ig-met-lineup.mp4", "ig-real-1.jpg", "ig-real-2.jpg", "ig-real-3.jpg", "ig-real-4.jpg", "ig-real-5.jpg", "ig-real-6.jpg"].map((e) =>
                 (0, s.jsx)(KV, { src: "./bd/" + e, ratio: "auto", style: { height: "100%", minHeight: 0 } }, e),
               ),
             }),
-          "k-post-1": () => (0, s.jsx)(KV, { src: "./bd/post-1.jpg", ratio: "1080 / 1350" }),
           "k-post-m": () => (0, s.jsx)(KV, { src: "./bd/post.mp4", ratio: "1080 / 1350" }),
-          "k-post-2": () => (0, s.jsx)(KV, { src: "./bd/post-2.jpg", ratio: "1080 / 1350" }),
           "k-mail-browser": () =>
             (0, s.jsx)(KW, {}),
           "k-mail-phone": () => (0, s.jsx)(Y, { store: !1, children: (0, s.jsx)(KM, { w: 375, vh: 748 }) }),
@@ -1990,13 +1998,13 @@
           "home-browser": (e) => {
             let { delay: t } = e;
             return (0, s.jsxs)(X, {
-              children: [(0, s.jsx)(KV, { src: "./bd/home-desk.mp4", ratio: "1920 / 740" }), (0, s.jsx)(Q, {})],
+              children: [(0, s.jsx)(KV, { src: "./bd/home-desk.jpg", ratio: "1920 / 740" }), (0, s.jsx)(Q, {})],
             });
           },
           "home-phone": (e) => {
             let { delay: t } = e;
             return (0, s.jsxs)(Y, {
-              children: [(0, s.jsx)(KV, { src: "./bd/home-mob.mp4", ratio: "720 / 1080" }), (0, s.jsx)(ee, {})],
+              children: [(0, s.jsx)(KV, { src: "./bd/home-mob.jpg", ratio: "720 / 1080" }), (0, s.jsx)(ee, {})],
             });
           },
           "dest-browser": () =>
@@ -2418,16 +2426,12 @@
               ...eh("Redes / Grilla", er),
               ep(50, 133, 1e3, "Grilla"),
               eu("instagram", 50, 300, 340, 700),
-              eu("k-post-1", 450, 425, 460, 575),
-              eu("k-post-m", 930, 425, 460, 575),
-              eu("k-post-2", 1410, 425, 460, 575),
+              eu("k-post-m", 1182, 136, 688, 860),
               kc(50, 1028, "Perfil \xb7 grilla 4:5"),
-              kc(450, 1028, "Posteo 1 \xb7 est\xe1tico"),
-              kc(930, 1028, "Posteo \xb7 motion 1080 \xd7 1350"),
-              kc(1410, 1028, "Posteo 2 \xb7 est\xe1tico"),
+              kc(1182, 1028, "Posteo \xb7 motion 1080 \xd7 1350"),
               ex(2, 1798, er),
             ],
-            seq: (e) => (e.y >= 290 ? ea(Math.floor((e.x - 40) / 470), 0, 3) : null),
+            seq: (e) => ("c" === e.k ? (e.x < 1000 ? 0 : 1) : null),
           },
           "03-feed": {
             bg: ef,
@@ -2453,7 +2457,7 @@
             ],
             seq: (e) => ("c" === e.k ? (e.x < 1400 ? 0 : 1) : null),
           },
-          "05-home": ej(5, "Web / Home", "Banner Home", "", "home", "Desktop \xb7 1920 \xd7 740 \xb7 motion", "Mobile \xb7 720 \xd7 1080 \xb7 motion"),
+          "05-home": ej(5, "Web / Home", "Banner Home", "", "home", "Desktop \xb7 1920 \xd7 740 \xb7 est\xe1tico", "Mobile \xb7 720 \xd7 1080 \xb7 est\xe1tico"),
           "06-interior": ej(6, "Web / Sunglasses", "Banner interior", "", "int", "Desktop \xb7 2000 \xd7 472", "Mobile \xb7 920 \xd7 504"),
           "07-pantallas": {
             bg: ef,
@@ -2468,7 +2472,7 @@
             ],
             seq: (e) => ("c" === e.k ? (e.x < 1300 ? 0 : 1) : null),
           },
-          "08-mail": ej(8, "Mail / Newsletter", "Mail", "", "k-mail", "Desktop \xb7 1200 px", "Mobile"),
+          "08-mail": ej(8, "Mail / Newsletter", "Mail", "", "k-mail", "Desktop \xb7 1200 px \xb7 scroll para recorrerlo", "Mobile \xb7 scroll"),
           "09-cierre": {
             bg: "#ffffff",
             els: [
@@ -3043,6 +3047,11 @@
                       s.call(n);
                   return;
                 }
+                if (["ArrowDown", "ArrowUp", "PageDown", "PageUp"].includes(l) && !h.current.overview) {
+                  let t = document.querySelector(".k-scroll:focus") || document.querySelector(".k-scroll");
+                  e.preventDefault();
+                  return void (t && t.scrollBy({ top: (l.endsWith("Down") ? 1 : -1) * (l.startsWith("Page") ? 500 : 120), behavior: "smooth" }));
+                }
                 h.current.overview ||
                   ([
                     "ArrowRight",
@@ -3065,26 +3074,8 @@
               window.addEventListener("keydown", e),
               () => window.removeEventListener("keydown", e)
             );
-          }, [x, u, p]),
-          (0, n.useEffect)(() => {
-            let e = !1,
-              t = (t) => {
-                if (h.current.overview || e || document.body.dataset.videoOpen)
-                  return;
-                let i =
-                  Math.abs(t.deltaY) >= Math.abs(t.deltaX)
-                    ? t.deltaY
-                    : t.deltaX;
-                28 > Math.abs(i) ||
-                  ((e = !0),
-                  i > 0 ? x() : u(),
-                  window.setTimeout(() => (e = !1), 900));
-              };
-            return (
-              window.addEventListener("wheel", t, { passive: !0 }),
-              () => window.removeEventListener("wheel", t)
-            );
-          }, [x, u]));
+          }, [x, u, p]));
+
         let g = (0, n.useRef)(null),
           f = (e) => (e < 0.3 * window.innerWidth ? "prev" : "next"),
           [m, y] = (0, n.useState)("next"),
