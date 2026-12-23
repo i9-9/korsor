@@ -18,13 +18,12 @@
       let r = [
           { key: "01-portada", num: 1, title: "Portada", bg: "#101010" },
           { key: "02-grilla", num: 2, title: "Grilla", bg: "#e9e9e9" },
-          { key: "03-feed", num: 3, title: "Feed", bg: "#e9e9e9" },
-          { key: "04-stories", num: 4, title: "Stories", bg: "#e9e9e9" },
-          { key: "05-home", num: 5, title: "Banner Home", bg: "#e9e9e9" },
-          { key: "06-interior", num: 6, title: "Banner interior", bg: "#e9e9e9" },
-          { key: "07-pantallas", num: 7, title: "TV y tablet", bg: "#e9e9e9" },
-          { key: "08-mail", num: 8, title: "Mail", bg: "#e9e9e9" },
-          { key: "09-cierre", num: 9, title: "Cierre", bg: "#ffffff" },
+          { key: "04-stories", num: 3, title: "Stories", bg: "#e9e9e9" },
+          { key: "05-home", num: 4, title: "Banner Home", bg: "#e9e9e9" },
+          { key: "06-interior", num: 5, title: "Banner interior", bg: "#e9e9e9" },
+          { key: "07-pantallas", num: 6, title: "TV y tablet", bg: "#e9e9e9" },
+          { key: "08-mail", num: 7, title: "Mail", bg: "#e9e9e9" },
+          { key: "09-cierre", num: 8, title: "Cierre", bg: "#ffffff" },
         ],
         o = (e) => String(e).padStart(2, "0");
       var d = i(2345);
@@ -864,9 +863,9 @@
                     top: "".concat((44 / 260) * 100, "%"),
                     width: "76.1%",
                     height: "".concat((158 / 260) * 100, "%"),
-                    objectFit: "cover",
+                    objectFit: "contain",
                     maxWidth: "none",
-                    borderRadius: 2,
+                    mixBlendMode: "multiply",
                   },
                 }),
               t.label &&
@@ -1487,14 +1486,11 @@
                       justifyContent: "center",
                       borderBottom: e ? "none" : "1.5px solid #000",
                     },
-                    children: (0, s.jsx)("span", {
-                      style: {
-                        width: 20,
-                        height: 20,
-                        border: "1.8px solid",
-                        borderColor: e ? "#8e8e8e" : "#000",
-                        borderRadius: 1 === e ? 6 : 2,
-                      },
+                    children: (0, s.jsx)("svg", {
+                      width: 24, height: 24, viewBox: "0 0 24 24", fill: "none", stroke: e ? "#8e8e8e" : "#000", strokeWidth: 1.6, strokeLinejoin: "round", strokeLinecap: "round",
+                      children: (0, s.jsx)("path", {
+                        d: ["M3.5 3.5h17v17h-17zM9.2 3.5v17M14.8 3.5v17M3.5 9.2h17M3.5 14.8h17", "M7 3.5h10a3.5 3.5 0 0 1 3.5 3.5v10a3.5 3.5 0 0 1-3.5 3.5H7A3.5 3.5 0 0 1 3.500 17V7A3.5 3.5 0 0 1 7 3.500zM10 8.700v6.600l5.500-3.300z", "M4 6h4.500L12 3l3.500 3H20v14.500H4zM12 14a2.300 2.300 0 1 0 0-4.600 2.300 2.300 0 0 0 0 4.600zM7.500 20.500c.3-2.600 2-4 4.500-4s4.200 1.400 4.500 4"][e],
+                      }),
                     }),
                   },
                   e,
@@ -1910,7 +1906,7 @@
               boxShadow: "0 40px 80px -40px rgba(0,0,0,.5), inset 0 0 0 1.5px #3a3a3a",
             },
             children: (0, s.jsx)("div", {
-              style: { position: "relative", width: "100%", height: "100%", borderRadius: Math.max(0, t - i), overflow: "hidden", background: "#000" },
+              style: { position: "relative", width: "100%", height: "100%", borderRadius: Math.max(0, t - i), overflow: "hidden", background: "#151017" },
               children: o,
             }),
           });
@@ -1922,7 +1918,8 @@
             children: (0, s.jsxs)(W, {
               w: 375,
               children: [
-                (0, s.jsx)(KV, { src: t, ratio: "1080 / 1920", style: { borderRadius: "0 0 10px 10px" } }),
+                (0, s.jsx)(KV, { src: t, ratio: "1080 / 1920" }),
+                (0, s.jsx)("span", { style: { position: "absolute", left: 0, right: 0, top: 590, height: 230, background: "linear-gradient(to bottom, rgba(21,16,23,0) 0, #151017 77px)" } }),
                 (0, s.jsx)("span", { style: { position: "absolute", left: "50%", top: 11, width: 104, height: 30, marginLeft: -52, borderRadius: 15, background: "#000" } }),
                 (0, s.jsx)("span", { style: { position: "absolute", left: 10, right: 10, top: 47, height: 2, borderRadius: 2, background: w } }),
                 (0, s.jsxs)("div", {
@@ -1934,7 +1931,7 @@
                   ],
                 }),
                 (0, s.jsx)("div", {
-                  style: { margin: "14px 14px 0", height: 42, borderRadius: 21, border: "1px solid rgba(255,255,255,.35)", color: "rgba(255,255,255,.8)", display: "flex", alignItems: "center", padding: "0 18px", fontSize: 14 },
+                  style: { position: "absolute", left: 16, right: 16, top: 706, height: 42, borderRadius: 21, border: "1px solid rgba(255,255,255,.35)", color: "rgba(255,255,255,.8)", display: "flex", alignItems: "center", padding: "0 18px", fontSize: 14 },
                   children: "Enviar mensaje",
                 }),
               ],
@@ -1956,7 +1953,7 @@
             },
             style: { height: i, background: o ? "#ffffff" : "#fff" },
             children: (0, s.jsxs)("div", {
-              style: { position: "relative", width: t, height: (t * 4472) / 1200, margin: "0 auto" },
+              style: { position: "relative", width: t, height: (t * 4184) / 1200, margin: "0 auto" },
               children: [
                 (0, s.jsx)("img", { src: "./bd/mail.jpg", alt: "Mail KORSOR", draggable: !1, style: { display: "block", width: "100%", height: "100%", maxWidth: "none" } }),
                 (0, s.jsx)("img", { src: "./bd/mail-tira.gif", alt: "", draggable: !1, style: { position: "absolute", top: 0, left: 0, width: "100%", height: (84 * t) / 1200, maxWidth: "none" } }),
@@ -2109,7 +2106,7 @@
           return ed(e, t, i, 168, s, { f: "M", c: n, lh: 100 * l, wrap: !0 });
         },
         ex = (e, t, i) =>
-          ed(t, 52, 0, 24, "".concat(String(e).padStart(2, "0"), " / 09"), {
+          ed(t, 52, 0, 24, "".concat(String(e).padStart(2, "0"), " / 08"), {
             c: i,
             folio: !0,
           }),
@@ -2427,25 +2424,14 @@
             bg: ef,
             els: [
               ...eh("Redes / Grilla", er),
-              ep(50, 133, 1e3, "Grilla"),
-              eu("instagram", 50, 300, 340, 700),
+              ep(50, 133, 640, "Grilla"),
+              eu("instagram", 702, 136, 420, 864),
               eu("k-post-m", 1182, 136, 688, 860),
-              kc(50, 1028, "Perfil \xb7 grilla 4:5"),
+              kc(702, 1028, "Perfil \xb7 grilla 4:5"),
               kc(1182, 1028, "Posteo \xb7 motion 1080 \xd7 1350"),
               ex(2, 1798, er),
             ],
-            seq: (e) => ("c" === e.k ? (e.x < 1000 ? 0 : 1) : null),
-          },
-          "03-feed": {
-            bg: ef,
-            els: [
-              ...eh("Redes / Feed", er),
-              ep(50, 133, 900, "Feed"),
-              eu("k-feed", 1180, 136, 690, 860),
-              kc(1180, 1028, "Korsor \xb7 Metallic Collection \xb7 posteos actuales"),
-              ex(3, 1798, er),
-            ],
-            seq: (e) => ("c" === e.k ? 0 : null),
+            seq: (e) => ("c" === e.k ? (e.x < 1100 ? 0 : 1) : null),
           },
           "04-stories": {
             bg: ef,
@@ -2456,12 +2442,12 @@
               eu("k-story-m", 1440, 136, 430, 864),
               kc(930, 1028, "Est\xe1tica \xb7 1080 \xd7 1920"),
               kc(1440, 1028, "Motion \xb7 1080 \xd7 1920"),
-              ex(4, 1798, er),
+              ex(3, 1798, er),
             ],
             seq: (e) => ("c" === e.k ? (e.x < 1400 ? 0 : 1) : null),
           },
-          "05-home": ej(5, "Web / Home", "Banner Home", "", "home", "Desktop \xb7 1920 \xd7 740 \xb7 est\xe1tico", "Mobile \xb7 720 \xd7 1080 \xb7 est\xe1tico"),
-          "06-interior": ej(6, "Web / Sunglasses", "Banner interior", "", "int", "Desktop \xb7 2000 \xd7 472", "Mobile \xb7 920 \xd7 504"),
+          "05-home": ej(4, "Web / Home", "Banner Home", "", "home", "Desktop \xb7 1920 \xd7 740 \xb7 est\xe1tico", "Mobile \xb7 720 \xd7 1080 \xb7 est\xe1tico"),
+          "06-interior": ej(5, "Web / Sunglasses", "Banner interior", "", "int", "Desktop \xb7 2000 \xd7 472", "Mobile \xb7 920 \xd7 504"),
           "07-pantallas": {
             bg: ef,
             els: [
@@ -2471,11 +2457,11 @@
               eu("k-tablet", 1323, 136, 547, 860),
               kc(769, 1028, "TV \xb7 1080 \xd7 1920 \xb7 motion"),
               kc(1323, 1028, "Tablet \xb7 800 \xd7 1302 \xb7 motion"),
-              ex(7, 1798, er),
+              ex(6, 1798, er),
             ],
             seq: (e) => ("c" === e.k ? (e.x < 1300 ? 0 : 1) : null),
           },
-          "08-mail": ej(8, "Mail / Newsletter", "Mail", "", "k-mail", "Desktop \xb7 1200 px \xb7 scroll para recorrerlo", "Mobile \xb7 scroll"),
+          "08-mail": ej(7, "Mail / Newsletter", "Mail", "", "k-mail", "Desktop \xb7 1200 px \xb7 scroll para recorrerlo", "Mobile \xb7 scroll"),
           "09-cierre": {
             bg: "#ffffff",
             els: [
@@ -2974,11 +2960,11 @@
       }
       let eK = r.length,
         eG = [
-          { label: "Redes", from: 1, to: 3 },
-          { label: "Web", from: 4, to: 5 },
-          { label: "Locales", from: 6, to: 6 },
-          { label: "Mail", from: 7, to: 7 },
-          { label: "Cierre", from: 8, to: 8 },
+          { label: "Redes", from: 1, to: 2 },
+          { label: "Web", from: 3, to: 4 },
+          { label: "Locales", from: 5, to: 5 },
+          { label: "Mail", from: 6, to: 6 },
+          { label: "Cierre", from: 7, to: 7 },
         ];
       function eU() {
         let [e, t] = (0, n.useState)(0),
