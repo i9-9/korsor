@@ -1957,7 +1957,7 @@
             style: { height: i, background: o ? "#f1f1f1" : "#fff" },
             children: (0, s.jsx)("img", {
               src: "./bd/mail.jpg", alt: "Mail KORSOR", draggable: !1,
-              style: { display: "block", width: t, height: (t * 4637) / 1200, maxWidth: "none", margin: "0 auto" },
+              style: { display: "block", width: t, height: (t * 4472) / 1200, maxWidth: "none", margin: "0 auto" },
             }),
           });
         },
