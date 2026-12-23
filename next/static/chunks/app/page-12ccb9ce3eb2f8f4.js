@@ -1954,7 +1954,7 @@
               let h = (e) => { r.scrollTop = c - (e.clientY - d) / l; }, p = () => { r.classList.remove("k-drag"); window.removeEventListener("pointermove", h); window.removeEventListener("pointerup", p); };
               window.addEventListener("pointermove", h); window.addEventListener("pointerup", p);
             },
-            style: { height: i, background: o ? "#d6d6d6" : "#fff" },
+            style: { height: i, background: o ? "#ffffff" : "#fff" },
             children: (0, s.jsxs)("div", {
               style: { position: "relative", width: t, height: (t * 4472) / 1200, margin: "0 auto" },
               children: [
