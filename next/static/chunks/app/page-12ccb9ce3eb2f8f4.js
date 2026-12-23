@@ -1906,33 +1906,51 @@
               boxShadow: "0 40px 80px -40px rgba(0,0,0,.5), inset 0 0 0 1.5px #3a3a3a",
             },
             children: (0, s.jsx)("div", {
-              style: { position: "relative", width: "100%", height: "100%", borderRadius: Math.max(0, t - i), overflow: "hidden", background: "#151017" },
+              style: { position: "relative", width: "100%", height: "100%", borderRadius: Math.max(0, t - i), overflow: "hidden", background: "#000" },
               children: o,
             }),
           });
         },
         KS = (e) => {
-          let { src: t } = e, w = "rgba(255,255,255,.95)";
+          let { src: t } = e, w = "rgba(255,255,255,.95)", o = { fill: "none", stroke: "#fff", strokeWidth: 1.7, strokeLinejoin: "round", strokeLinecap: "round" };
           return (0, s.jsx)(KF, {
             r: 62, p: 12,
             children: (0, s.jsxs)(W, {
               w: 375,
               children: [
-                (0, s.jsx)(KV, { src: t, ratio: "1080 / 1920" }),
-                (0, s.jsx)("span", { style: { position: "absolute", left: 0, right: 0, top: 590, height: 230, background: "linear-gradient(to bottom, rgba(21,16,23,0) 0, #151017 77px)" } }),
-                (0, s.jsx)("span", { style: { position: "absolute", left: "50%", top: 11, width: 104, height: 30, marginLeft: -52, borderRadius: 15, background: "#000" } }),
-                (0, s.jsx)("span", { style: { position: "absolute", left: 10, right: 10, top: 47, height: 2, borderRadius: 2, background: w } }),
-                (0, s.jsxs)("div", {
-                  style: { position: "absolute", left: 12, top: 54, display: "flex", alignItems: "center", gap: 8, color: w, fontSize: 12, fontWeight: 700 },
+                (0, s.jsx)("span", { style: { position: "absolute", left: 34, top: 17, color: "#fff", fontSize: 15, fontWeight: 700, letterSpacing: "-0.02em", lineHeight: 1.2 }, children: "9:41" }),
+                (0, s.jsx)("span", { style: { position: "absolute", left: "50%", top: 11, width: 104, height: 30, marginLeft: -52, borderRadius: 15, background: "#000", boxShadow: "0 0 0 1px #161616" } }),
+                (0, s.jsxs)("svg", {
+                  width: 48, height: 12, viewBox: "0 0 48 12", fill: "#fff", style: { position: "absolute", right: 28, top: 20 },
                   children: [
-                    (0, s.jsx)("span", { style: { width: 25, height: 25, borderRadius: 13, background: "#fff", display: "flex", alignItems: "center", justifyContent: "center" }, children: (0, s.jsx)(F, { h: 5.2 }) }),
-                    "bplusd.ar",
-                    (0, s.jsx)("span", { style: { fontWeight: 400, opacity: 0.7 }, children: "2 h" }),
+                    (0, s.jsx)("path", { d: "M0 8h3v3.500H0zM4.700 5.800h3v5.700h-3zM9.400 3.200h3v8.300h-3zM14.100.5h3v11h-3z" }),
+                    (0, s.jsx)("rect", { x: 23.500, y: 1, width: 21, height: 10, rx: 3, fill: "none", stroke: "#fff", strokeOpacity: 0.5 }),
+                    (0, s.jsx)("rect", { x: 25, y: 2.500, width: 18, height: 7, rx: 1.700 }),
+                    (0, s.jsx)("rect", { x: 45.700, y: 4, width: 1.500, height: 4, rx: 0.700, fillOpacity: 0.5 }),
                   ],
                 }),
-                (0, s.jsx)("div", {
-                  style: { position: "absolute", left: 16, right: 16, top: 706, height: 42, borderRadius: 21, border: "1px solid rgba(255,255,255,.35)", color: "rgba(255,255,255,.8)", display: "flex", alignItems: "center", padding: "0 18px", fontSize: 14 },
-                  children: "Enviar mensaje",
+                (0, s.jsxs)("div", {
+                  style: { position: "absolute", left: 0, top: 50, width: 375, height: 666.67, borderRadius: 10, overflow: "hidden" },
+                  children: [
+                    (0, s.jsx)(KV, { src: t, ratio: "1080 / 1920" }),
+                    (0, s.jsx)("span", { style: { position: "absolute", left: 10, right: 10, top: 9, height: 2, borderRadius: 2, background: w } }),
+                    (0, s.jsxs)("div", {
+                      style: { position: "absolute", left: 12, top: 20, display: "flex", alignItems: "center", gap: 8, color: w, fontSize: 13, fontWeight: 700 },
+                      children: [
+                        (0, s.jsx)("span", { style: { width: 30, height: 30, borderRadius: 15, background: "#fff", display: "flex", alignItems: "center", justifyContent: "center" }, children: (0, s.jsx)(F, { h: 6.2 }) }),
+                        "bplusd.ar",
+                        (0, s.jsx)("span", { style: { fontWeight: 400, opacity: 0.7 }, children: "2 h" }),
+                      ],
+                    }),
+                  ],
+                }),
+                (0, s.jsxs)("div", {
+                  style: { position: "absolute", left: 24, right: 26, top: 725, display: "flex", alignItems: "center", gap: 14 },
+                  children: [
+                    (0, s.jsx)("span", { style: { flex: 1, height: 36, borderRadius: 18, border: "1px solid rgba(255,255,255,.38)", color: "rgba(255,255,255,.85)", display: "flex", alignItems: "center", padding: "0 16px", fontSize: 13 }, children: "Enviar mensaje" }),
+                    (0, s.jsx)("svg", { width: 23, height: 23, viewBox: "0 0 24 24", ...o, children: (0, s.jsx)("path", { d: "M12 20.500S3.200 15.600 3.200 9.300A4.700 4.700 0 0 1 12 7a4.700 4.700 0 0 1 8.800 2.300c0 6.300-8.800 11.200-8.800 11.200z" }) }),
+                    (0, s.jsx)("svg", { width: 23, height: 23, viewBox: "0 0 24 24", ...o, children: (0, s.jsx)("path", { d: "M21 3.500 2.800 9.300l7.700 4.200L14.700 21zM10.500 13.500 21 3.500" }) }),
+                  ],
                 }),
               ],
             }),
