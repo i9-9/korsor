@@ -1505,8 +1505,8 @@
               },
               children: [
                 "./bd/ig-post.jpg",
-                "./bd/ig-met-superficie.jpg",
                 "./bd/ig-met-lineup.jpg",
+                "./bd/ig-met-superficie.jpg",
                 "./bd/ig-real-1.jpg",
                 "./bd/ig-real-2.jpg",
                 "./bd/ig-real-3.jpg",
